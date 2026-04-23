@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asesmen Penilaian Matematika BAB I dan BABII Kelas 8</title>
+<style>
+:root {
+--primary: #1a237e;
+--primary-light: #3949ab;
+--accent: #ff6f00;
+--danger: #d32f2f;
+--success: #2e7d32;
+--bg: #f5f5f5;
+--card: #ffffff;
+--text: #212121;
+--text-light: #757575;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+}
+.container {
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+}
+.card {
+background: var(--card);
+border-radius: 12px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+padding: 30px;
+margin-bottom: 20px;
+}
+h1 { color: var(--primary); text-align: center; font-size: 1.5em; margin-bottom: 10px; }
+h2 { color: var(--primary-light); font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+.subtitle { text-align: center; color: var(--text-light); margin-bottom: 20px; font-size: 0.9em; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
+.form-group input, .form-group select {
+width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--primary-light); outline: none; }
+.btn {
+display: inline-block; padding: 12px 30px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: #e65100; }
+.btn-success { background: var(--success); color: white; }
+.btn-block { display: block; width: 100%; text-align: center; }
+.timer-bar {
+position: fixed; top: 0; left: 0; right: 0; background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.timer-bar .time { font-size: 1.3em; font-weight: bold; font-family: monospace; }
+.timer-bar .info { font-size: 0.85em; }
+.question-area { margin-top: 60px; }
+.question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 5px; }
+.question-number { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+.question-badge { padding: 3px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; }
+.badge-mudah { background: #c8e6c9; color: #2e7d32; }
+.badge-sedang { background: #fff9c4; color: #f57f17; }
+.badge-sukar { background: #ffcdd2; color: #c62828; }
+.badge-hots { background: #e1bee7; color: #6a1b9a; }
+.question-text {
+font-size: 1.05em; line-height: 1.8; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-light);
+}
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+display: flex; align-items: center; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+}
+.option:hover { border-color: var(--primary-light); background: #e8eaf6; }
+.option.selected { border-color: var(--primary); background: #e8eaf6; }
+.option input[type="radio"] { margin-right: 12px; accent-color: var(--primary); width: 18px; height: 18px; }
+.option-label { font-size: 1em; }
+.essay-area textarea {
+width: 100%; min-height: 150px; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; font-family: inherit; resize: vertical;
+}
+.essay-area textarea:focus { border-color: var(--primary-light); outline: none; }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 25px; gap: 10px; }
+.progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+.progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; border-radius: 10px; transition: width 0.3s; }
+.question-nav { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 20px; }
+.q-nav-btn {
+padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; background: white; cursor: pointer; font-size: 0.8em; font-weight: 600; text-align: center; transition: all 0.2s;
+}
+.q-nav-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+.q-nav-btn.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,35,126,0.3); }
+.block-overlay {
+position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); display: flex; justify-content: center; align-items: center; z-index: 9999;
+}
+.block-content {
+background: white; padding: 40px; border-radius: 16px; text-align: center; max-width: 500px; width: 90%;
+}
+.block-icon { font-size: 4em; margin-bottom: 15px; }
+.block-content h2 { color: var(--danger); border: none; padding: 0; }
+.block-content p { margin-bottom: 20px; color: var(--text-light); }
+.hidden { display: none !important; }
+@media print {
+.timer-bar, .nav-buttons, .question-nav { display: none; }
+.question-area { margin-top: 0; }
+}
+@media (max-width: 600px) {
+.container { padding: 10px; }
+.card { padding: 15px; }
+.question-nav { grid-template-columns: repeat(5, 1fr); }
+.nav-buttons { flex-direction: column; }
+.nav-buttons .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="timerBar" class="timer-bar hidden">
+<span class="info" id="studentInfo">-</span>
+<span class="time" id="timerDisplay">01:30:00</span>
+<span class="info">Pelanggaran: <span id="violationCount">0</span>/2</span>
+</div>
+<div id="blockOverlay" class="block-overlay hidden">
+<div class="block-content">
+<div class="block-icon">🚫</div>
+<h2>Lembar Soal Diblokir!</h2>
+<p id="blockMessage">Anda terdeteksi membuka halaman/tab lain atau aplikasi lain. Ini merupakan pelanggaran pertama.</p>
+<p id="blockWarning" style="color:var(--danger); font-weight:bold;"></p>
+<button id="verifyBtn" class="btn btn-accent" onclick="verifyBlock()">✅ Verifikasi & Lanjutkan</button>
+</div>
+</div>
+<div id="submittedOverlay" class="block-overlay hidden">
+<div class="block-content">
+<div class="block-icon">📝</div>
+<h2>Jawaban Terkirim!</h2>
+<p id="submitMessage">Jawaban Anda telah otomatis dikirim karena melanggar aturan 2 kali.</p>
+<div id="resultArea"></div>
+</div>
+</div>
+<div id="loginPage" class="container">
+<div class="card">
+<h1>SMP NEGERI 247 JAKARTA</h1>
+<h1>Asesmen Penilaian Matematika BAB I dan BABII Kelas 8</h1>
+<p class="subtitle">Matematika Kelas 8 — Semester 1 & 2 2025/2026</p>
+<p class="subtitle">Materi: Relasi & Fungsi & Persamaan Garis Lurus</p>
+<div style="background:#e3f2fd; border:2px solid #1565c0; border-radius:8px; padding:15px; margin-bottom:20px;">
+<strong>📋 Petunjuk Pengerjaan:</strong>
+<ul style="margin-left:20px; margin-top:10px; line-height:1.6;">
+<li>Jumlah soal: <strong>35 Pilihan Ganda (A-D)</strong> dan <strong>5 Uraian</strong></li>
+<li>Waktu pengerjaan: <strong>90 menit</strong></li>
+<li>Soal ditampilkan <strong>satu per satu</strong></li>
+<li>Peserta boleh mengirim jawaban meskipun ada soal yang belum dijawab</li>
+<li>⚠️ <strong>PERINGATAN KEAMANAN:</strong> Jika peserta membuka URL lain, situs lain, halaman lain, perangkat sleep, atau aplikasi lain, maka lembar soal akan <strong>otomatis terblokir</strong>. Pelanggaran pertama bisa dilanjutkan dengan klik tombol verifikasi. Pelanggaran kedua, jawaban otomatis terkirim dan akun terkunci.</li>
+</ul>
+</div>
+<div class="form-group"><label>👤 Nama Lengkap</label><input type="text" id="inputNama" placeholder="Masukkan nama lengkap" required></div>
+<div class="form-group"><label>🔢 Nomor Peserta</label><input type="text" id="inputNoPeserta" placeholder="Masukkan nomor peserta" required></div>
+<div class="form-group"><label>🏫 Kelas</label><select id="inputKelas" required>
+<option value="">-- Pilih Kelas --</option>
+<option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option>
+<option value="8D">8D</option><option value="8E">8E</option><option value="8F">8F</option>
+</select></div>
+<button class="btn btn-primary btn-block" onclick="startExam()">🚀 Mulai Ujian</button>
+</div>
+</div>
+<div id="examPage" class="hidden">
+<div class="container question-area">
+<div class="card">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="question-nav" id="questionNav"></div>
+<div id="questionContainer"></div>
+<div class="nav-buttons">
+<button class="btn btn-primary" id="btnPrev" onclick="prevQuestion()">⬅ Sebelumnya</button>
+<button class="btn btn-accent" id="btnNext" onclick="nextQuestion()">Selanjutnya ➡</button>
+<button class="btn btn-success hidden" id="btnSubmit" onclick="confirmSubmit()">📤 KIRIM JAWABAN</button>
+</div>
+</div>
+</div>
+</div>
+<div id="resultPage" class="hidden">
+<div class="container">
+<div class="card result-card">
+<h1>📊 Hasil Asesmen</h1>
+<div id="resultContent"></div>
+<button class="btn btn-primary" onclick="window.print()" style="margin-top:20px;">🖨️ Cetak Hasil</button>
+</div>
+</div>
+</div>
+<script>
+const SOAL_PG = [
+// RELASI DAN FUNGSI (14 soal)
+{id:1, topik:"Relasi & Fungsi", tingkat:"Mudah", hots:false, soal:"Himpunan A = {1, 2, 3} dan B = {2, 4, 6}. Jika relasi dari A ke B adalah 'setengah dari', pasangan berurutan yang benar adalah ...", opsi:["A. {(1,2), (2,4), (3,6)}","B. {(2,1), (4,2), (6,3)}","C. {(1,1), (2,2), (3,3)}","D. {(1,2), (2,2), (3,3)}"], jawaban:"A"},
+{id:2, topik:"Relasi & Fungsi", tingkat:"Mudah", hots:false, soal:"Manakah himpunan pasangan berurutan berikut yang merupakan fungsi?", opsi:["A. {(1,a), (1,b), (2,c)}","B. {(2,x), (3,y), (3,z)}","C. {(1,1), (2,2), (3,3)}","D. {(1,2), (2,3), (1,4)}"], jawaban:"C"},
+{id:3, topik:"Relasi & Fungsi", tingkat:"Mudah", hots:false, soal:"Diberikan fungsi f: x → 2x + 1 dengan domain {1, 2, 3, 4}. Kodomain yang mungkin adalah ...", opsi:["A. {3, 5, 7, 9}","B. {1, 3, 5, 7}","C. {2, 4, 6, 8}","D. {1, 2, 3, 4}"], jawaban:"A"},
+{id:4, topik:"Relasi & Fungsi", tingkat:"Mudah", hots:false, soal:"Dari himpunan X = {a, b, c} ke Y = {1, 2, 3}, relasi yang memetakan setiap anggota X ke tepat satu anggota Y dan setiap anggota Y dipasangkan dengan tepat satu anggota X disebut ...", opsi:["A. Relasi","B. Fungsi","C. Korespondensi satu-satu","D. Relasi surjektif"], jawaban:"C"},
+{id:5, topik:"Relasi & Fungsi", tingkat:"Mudah", hots:false, soal:"Jika A = {1, 2, 3} dan B = {p, q}, banyaknya pemetaan yang mungkin dari A ke B adalah ...", opsi:["A. 4","B. 6","C. 8","D. 9"], jawaban:"C"},
+{id:6, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, soal:"Banyaknya korespondensi satu-satu yang mungkin dari himpunan P = {a, b, c} ke Q = {1, 2, 3} adalah ...", opsi:["A. 3","B. 6","C. 9","D. 27"], jawaban:"B"},
+{id:7, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, soal:"Diketahui rumus fungsi f(x) = 3x - 5. Nilai f(4) adalah ...", opsi:["A. 7","B. 9","C. 11","D. 13"], jawaban:"A"},
+{id:8, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, soal:"Domain dari fungsi g(x) = √(x - 4) agar terdefinisi adalah ...", opsi:["A. {x | x > 4}","B. {x | x ≥ 4}","C. {x | x < 4}","D. {x | x ≤ 4}"], jawaban:"B"},
+{id:9, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, soal:"Jika f(x) = 2x + 3 dan f(a) = 15, maka nilai a adalah ...", opsi:["A. 4","B. 5","C. 6","D. 7"], jawaban:"C"},
+{id:10, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, soal:"Sebuah taksi menetapkan tarif awal Rp10.000 dan tambahan Rp3.000 per km. Jika fungsi biaya f(x) menyatakan total biaya untuk x km, rumus yang tepat adalah ...", opsi:["A. f(x) = 3000x","B. f(x) = 10000 + 3000x","C. f(x) = 13000x","D. f(x) = 10000x + 3000"], jawaban:"B"},
+{id:11, topik:"Relasi & Fungsi", tingkat:"Sukar", hots:false, soal:"Diketahui fungsi h(x) = (x² - 4)/(x - 2). Untuk x ≠ 2, nilai h(3) adalah ...", opsi:["A. 1","B. 3","C. 5","D. Tidak terdefinisi"], jawaban:"C"},
+{id:12, topik:"Relasi & Fungsi", tingkat:"Sukar", hots:false, soal:"Banyaknya pemetaan dari himpunan A = {p, q, r} ke B = {1, 2, 3, 4} adalah ...", opsi:["A. 12","B. 27","C. 64","D. 81"], jawaban:"C"},
+{id:13, topik:"Relasi & Fungsi", tingkat:"Sukar", hots:false, soal:"Suatu relasi dikatakan fungsi jika setiap anggota domain memiliki pasangan tepat satu di kodomain. Berdasarkan pernyataan tersebut, kondisi manakah yang menunjukkan relasi BUKAN fungsi?", opsi:["A. Setiap anggota A berpasangan dengan satu anggota B","B. Ada anggota A yang berpasangan dengan dua anggota B","C. Semua anggota A berpasangan","D. Tidak ada anggota A yang berpasangan"], jawaban:"B"},
+{id:14, topik:"Relasi & Fungsi", tingkat:"Sukar", hots:true, soal:"🔥 HOTS: Sebuah perusahaan menghasilkan produk dengan biaya produksi f(x) = 50.000 + 2.000x dan harga jual g(x) = 5.000x. Jika perusahaan ingin mendapatkan untung minimal Rp100.000, berapa produk minimal yang harus terjual?", opsi:["A. 40","B. 50","C. 60","D. 70"], jawaban:"B"},
+// PERSAMAAN GARIS LURUS (21 soal)
+{id:15, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Manakah persamaan berikut yang merupakan persamaan garis lurus?", opsi:["A. y = x² + 1","B. 2x + 3y = 6","C. y = 1/x","D. x² + y² = 4"], jawaban:"B"},
+{id:16, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Gradien dari garis y = 3x - 5 adalah ...", opsi:["A. -5","B. 3","C. 1/3","D. -3"], jawaban:"B"},
+{id:17, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Gradien garis yang melalui titik pusat O(0,0) dan titik A(2, 6) adalah ...", opsi:["A. 1/3","B. 2","C. 3","D. 6"], jawaban:"C"},
+{id:18, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Gradien garis yang melalui titik P(1, 2) dan Q(4, 8) adalah ...", opsi:["A. 1","B. 2","C. 3","D. 4"], jawaban:"B"},
+{id:19, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Gradien garis yang sejajar dengan sumbu-x adalah ...", opsi:["A. 0","B. 1","C. -1","D. Tidak terdefinisi"], jawaban:"A"},
+{id:20, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, soal:"Gradien garis yang sejajar dengan sumbu-y adalah ...", opsi:["A. 0","B. 1","C. -1","D. Tidak terdefinisi"], jawaban:"D"},
+{id:21, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Garis k sejajar dengan garis y = 2x + 4. Gradien garis k adalah ...", opsi:["A. -2","B. -1/2","C. 1/2","D. 2"], jawaban:"D"},
+{id:22, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Garis l tegak lurus dengan garis y = -3x + 5. Gradien garis l adalah ...", opsi:["A. -3","B. -1/3","C. 1/3","D. 3"], jawaban:"C"},
+{id:23, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Titik potong garis 2x + 3y = 12 terhadap sumbu-y adalah ...", opsi:["A. (0, 4)","B. (0, 6)","C. (4, 0)","D. (6, 0)"], jawaban:"A"},
+{id:24, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Titik potong garis y = 2x - 6 terhadap sumbu-x adalah ...", opsi:["A. (0, 3)","B. (3, 0)","C. (0, -6)","D. (-6, 0)"], jawaban:"B"},
+{id:25, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Persamaan garis yang bergradien 2 dan melalui titik (1, 3) adalah ...", opsi:["A. y = 2x + 1","B. y = 2x - 1","C. y = 2x + 3","D. y = 2x - 3"], jawaban:"A"},
+{id:26, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Persamaan garis yang melalui titik A(0, 2) dan B(3, 8) adalah ...", opsi:["A. y = 2x + 2","B. y = 3x + 2","C. y = 2x + 3","D. y = 3x - 2"], jawaban:"A"},
+{id:27, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Persamaan garis yang melalui titik (2, 1) dan sejajar dengan garis y = 4x - 3 adalah ...", opsi:["A. y = 4x - 7","B. y = 4x + 7","C. y = 4x - 5","D. y = 4x + 5"], jawaban:"A"},
+{id:28, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, soal:"Persamaan garis yang melalui titik (4, -2) dan tegak lurus dengan garis y = 2x + 5 adalah ...", opsi:["A. y = -1/2x","B. y = -1/2x - 4","C. y = 2x - 10","D. y = -2x + 6"], jawaban:"A"},
+{id:29, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Gradien dari garis 4x - 2y + 8 = 0 adalah ...", opsi:["A. -2","B. -1/2","C. 1/2","D. 2"], jawaban:"D"},
+{id:30, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Jika garis k melalui titik (a, b) dan (c, d) dengan a ≠ c, maka gradien garis k adalah ...", opsi:["A. (d-b)/(c-a)","B. (c-a)/(d-b)","C. (b-d)/(a-c)","D. (a-c)/(b-d)"], jawaban:"A"},
+{id:31, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Dua garis saling tegak lurus jika hasil kali gradiennya adalah ...", opsi:["A. 0","B. 1","C. -1","D. 2"], jawaban:"C"},
+{id:32, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Garis yang sejajar dengan 3x + y = 9 dan melalui titik (0,0) memiliki persamaan ...", opsi:["A. y = 3x","B. y = -3x","C. y = 1/3x","D. y = -1/3x"], jawaban:"B"},
+{id:33, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Gradien garis yang tegak lurus dengan garis 2x - 5y = 10 adalah ...", opsi:["A. 2/5","B. -2/5","C. 5/2","D. -5/2"], jawaban:"D"},
+{id:34, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, soal:"Titik potong antara garis y = x + 2 dan y = -2x + 8 adalah ...", opsi:["A. (1, 3)","B. (2, 4)","C. (3, 5)","D. (4, 6)"], jawaban:"B"},
+{id:35, topik:"Persamaan Garis", tingkat:"Sukar", hots:true, soal:"🔥 HOTS: Sebuah rental mobil menetapkan biaya sewa y (ribu rupiah) untuk x jam pemakaian dengan persamaan garis lurus y = 25x + 50. Jika Andi membayar Rp200.000, berapa lama ia menyewa mobil?", opsi:["A. 5 jam","B. 6 jam","C. 7 jam","D. 8 jam"], jawaban:"B"}
+];
+const SOAL_URAIAN = [
+{id:36, topik:"Relasi & Fungsi", tingkat:"Sedang", hots:false, tipe:"Uraian", soal:"Diketahui himpunan A = {1, 2, 3, 4} dan B = {2, 4, 6, 8, 10}. Relasi dari A ke B adalah 'kelipatan dua dari'.\na) Nyatakan relasi tersebut dalam himpunan pasangan berurutan!\nb) Apakah relasi tersebut merupakan fungsi? Jelaskan alasannya!"},
+{id:37, topik:"Relasi & Fungsi", tingkat:"Sukar", hots:false, tipe:"Uraian", soal:"Diketahui fungsi f(x) = ax + b. Jika f(2) = 7 dan f(-1) = 1, tentukan:\na) Nilai a dan b!\nb) Rumus fungsi f(x)!\nc) Nilai f(5)!"},
+{id:38, topik:"Persamaan Garis", tingkat:"Mudah", hots:false, tipe:"Uraian", soal:"Tentukan gradien dari persamaan garis berikut:\na) y = 4x - 3\nb) 2x + 3y = 12\nc) Garis yang sejajar sumbu-x\nd) Garis yang melalui titik O(0,0) dan P(-3, 6)"},
+{id:39, topik:"Persamaan Garis", tingkat:"Sedang", hots:false, tipe:"Uraian", soal:"Tentukan persamaan garis yang melalui titik A(2, -3) dan:\na) Sejajar dengan garis y = 3x + 5\nb) Tegak lurus dengan garis 2x - y = 4\nc) Hitung juga titik potong masing-masing garis hasil (a) dan (b) terhadap sumbu-x!"},
+{id:40, topik:"Persamaan Garis", tingkat:"Sukar", hots:false, tipe:"Uraian", soal:"Sebuah toko online menjual kaos dengan harga Rp50.000 per lusin ditambah biaya pengiriman tetap Rp20.000. Biaya total y untuk x lusin dinyatakan dalam persamaan garis lurus.\na) Tuliskan persamaan garis tersebut!\nb) Hitung biaya untuk membeli 5 lusin!\nc) Jika pembeli hanya memiliki uang Rp220.000, berapa lusin maksimal yang bisa dibeli?"}
+];
+let currentQuestion = 0, answers = {}, studentData = {}, examStarted = false, examFinished = false;
+let violations = 0, timerInterval, timeLeft = 90 * 60, blockActive = false;
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQczZXJQBV9wNY46d9o2tP_6Tpnwjd2TTw5CAyhULysi72s3KtK_k3yWWmm2Z1S-sn/exec";
+function startExam() {
+const nama = document.getElementById('inputNama').value.trim();
+const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+const kelas = document.getElementById('inputKelas').value;
+if (!nama || !noPeserta || !kelas) { alert('Harap isi semua data peserta!'); return; }
+studentData = { nama, noPeserta, kelas };
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('examPage').classList.remove('hidden');
+document.getElementById('timerBar').classList.remove('hidden');
+document.getElementById('studentInfo').textContent = `${nama} | ${kelas}`;
+examStarted = true;
+renderQuestionNav();
+renderQuestion(0);
+startTimer();
+activateSecurity();
+}
+function startTimer() {
+timerInterval = setInterval(() => {
+timeLeft--;
+if (timeLeft <= 0) {
+clearInterval(timerInterval);
+alert('⏰ Waktu habis! Jawaban otomatis dikirim.');
+submitExam(true);
+return;
+}
+const h = Math.floor(timeLeft / 3600), m = Math.floor((timeLeft % 3600) / 60), s = timeLeft % 60;
+document.getElementById('timerDisplay').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}, 1000);
+}
+function renderQuestionNav() {
+const nav = document.getElementById('questionNav');
+nav.innerHTML = '';
+const totalQ = SOAL_PG.length + SOAL_URAIAN.length;
+for (let i = 0; i < totalQ; i++) {
+const btn = document.createElement('button');
+btn.className = 'q-nav-btn';
+btn.textContent = i + 1;
+btn.onclick = () => renderQuestion(i);
+btn.id = `qnav-${i}`;
+nav.appendChild(btn);
+}
+}
+function updateQuestionNav() {
+const totalQ = SOAL_PG.length + SOAL_URAIAN.length;
+for (let i = 0; i < totalQ; i++) {
+const btn = document.getElementById(`qnav-${i}`);
+btn.classList.remove('current', 'answered');
+if (i === currentQuestion) btn.classList.add('current');
+if (answers[i] !== undefined) btn.classList.add('answered');
+}
+}
+function renderQuestion(index) {
+currentQuestion = index;
+const allSoal = [...SOAL_PG, ...SOAL_URAIAN];
+const soal = allSoal[index];
+const totalQ = allSoal.length;
+const container = document.getElementById('questionContainer');
+let badgeClass = soal.tingkat === 'Mudah' ? 'badge-mudah' : soal.tingkat === 'Sedang' ? 'badge-sedang' : 'badge-sukar';
+let badgeHTML = `<span class="question-badge ${badgeClass}">${soal.tingkat}</span>`;
+if (soal.hots) badgeHTML += ` <span class="question-badge badge-hots">HOTS</span>`;
+let html = `<div class="question-header"><span class="question-number">Soal ${index + 1} dari ${totalQ} — ${soal.topik}</span>${badgeHTML}</div>
+<div class="question-text">${soal.soal}</div>`;
+if (soal.tipe === 'Uraian') {
+html += `<div class="essay-area"><textarea id="essayAnswer" placeholder="Tulis jawaban Anda di sini..." oninput="saveEssayAnswer(${index}, this.value)">${answers[index] || ''}</textarea></div>`;
+} else {
+html += `<div class="options">`;
+soal.opsi.forEach((opt) => {
+const letter = opt.charAt(0);
+const selected = answers[index] === letter ? 'selected' : '';
+html += `<label class="option ${selected}" onclick="selectOption(${index}, '${letter}', this)">
+<input type="radio" name="q${index}" value="${letter}" ${selected ? 'checked' : ''}>
+<span class="option-label">${opt}</span></label>`;
+});
+html += `</div>`;
+}
+container.innerHTML = html;
+document.getElementById('btnPrev').disabled = index === 0;
+if (index === totalQ - 1) {
+document.getElementById('btnNext').classList.add('hidden');
+document.getElementById('btnSubmit').classList.remove('hidden');
+} else {
+document.getElementById('btnNext').classList.remove('hidden');
+document.getElementById('btnSubmit').classList.add('hidden');
+}
+document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / totalQ) * 100}%`;
+updateQuestionNav();
+}
+function selectOption(qIndex, letter, element) {
+answers[qIndex] = letter;
+element.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+element.classList.add('selected');
+element.querySelector('input').checked = true;
+document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / (SOAL_PG.length + SOAL_URAIAN.length)) * 100}%`;
+updateQuestionNav();
+}
+function saveEssayAnswer(qIndex, value) {
+answers[qIndex] = value;
+updateQuestionNav();
+}
+function prevQuestion() { if (currentQuestion > 0) renderQuestion(currentQuestion - 1); }
+function nextQuestion() { if (currentQuestion < SOAL_PG.length + SOAL_URAIAN.length - 1) renderQuestion(currentQuestion + 1); }
+function confirmSubmit() {
+const unanswered = (SOAL_PG.length + SOAL_URAIAN.length) - Object.keys(answers).length;
+let msg = 'Apakah Anda yakin ingin mengirim jawaban?';
+if (unanswered > 0) msg += '\n⚠️ Masih ada ' + unanswered + ' soal yang belum dijawab.';
+msg += '\nJawaban yang sudah dikirim tidak dapat diubah.';
+if (confirm(msg)) submitExam(false);
+}
+async function submitExam(auto) {
+if (examFinished) return;
+examFinished = true;
+clearInterval(timerInterval);
+let correctCount = 0, pgDetails = [];
+SOAL_PG.forEach((soal, i) => {
+const ua = answers[i] || 'Tidak dijawab';
+const ok = ua === soal.jawaban;
+if (ok) correctCount++;
+pgDetails.push({no:soal.id, topik:soal.topik, tingkat:soal.tingkat, benar:soal.jawaban, siswa:ua, status:ok?'✅':'❌'});
+});
+const scorePG = Math.round((correctCount / SOAL_PG.length) * 100);
+let essayDetails = [];
+SOAL_URAIAN.forEach((soal, i) => {
+const idx = SOAL_PG.length + i;
+essayDetails.push({no:soal.id, topik:soal.topik, jawaban:answers[idx] || 'Tidak dijawab'});
+});
+document.getElementById('examPage').classList.add('hidden');
+document.getElementById('timerBar').classList.add('hidden');
+if (auto) {
+document.getElementById('blockOverlay').classList.add('hidden');
+document.getElementById('submittedOverlay').classList.remove('hidden');
+document.getElementById('submitMessage').textContent = violations >= 2 ? 'Jawaban otomatis dikirim (pelanggaran ke-2).' : 'Waktu habis! Jawaban otomatis dikirim.';
+}
+const payload = {
+nama: studentData.nama, noPeserta: studentData.noPeserta, kelas: studentData.kelas,
+waktuMulai: new Date().toISOString(), waktuSelesai: new Date().toISOString(), waktuPengerjaan: formatTime(90*60-timeLeft),
+pelanggaran: violations, autoSubmit: auto?'Ya':'Tidak', skorPG: scorePG, benarPG: correctCount, totalPG: SOAL_PG.length,
+pgDetails: JSON.stringify(pgDetails), essayDetails: JSON.stringify(essayDetails), timestamp: new Date().toISOString()
+};
+try {
+await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+} catch(e) {
+console.error('Gagal kirim ke Google Sheet:', e);
+}
+showResult(scorePG, correctCount, SOAL_PG.length, violations, auto);
+}
+function showResult(score, correct, total, violations, auto) {
+document.getElementById('resultPage').classList.remove('hidden');
+document.getElementById('submittedOverlay').classList.add('hidden');
+let grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'E';
+let status = score >= 75 ? '✅ LULUS' : '❌ BELUM LULUS';
+let tableRows = SOAL_PG.map((s,i)=>{
+const ua=answers[i]||'-';
+const ok=ua===s.jawaban;
+return `<tr style="background:${ok?'#e8f5e9':'#ffebee'}">
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${s.id}</td>
+<td style="padding:6px; border:1px solid #ddd;">${s.topik}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${s.tingkat}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center; font-weight:bold;">${s.jawaban}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${ua}</td>
+<td style="padding:6px; border:1px solid #ddd; text-align:center;">${ok?'✅':'❌'}</td>
+</tr>`;
+}).join('');
+document.getElementById('resultContent').innerHTML = `
+<div style="text-align:center; font-size:3em; font-weight:bold; color:var(--primary); margin:10px 0;">${score}</div>
+<div style="text-align:center; font-size:1.2em; color:var(--text-light); margin-bottom:15px;">Nilai Pilihan Ganda</div>
+<p style="text-align:center; margin:15px 0;">Benar: <strong>${correct}</strong> dari <strong>${total}</strong> soal PG</p>
+<p style="text-align:center; font-size:1.3em; font-weight:bold;">Grade: ${grade} | ${status}</p>
+${violations>0?'<p style="text-align:center; color:var(--danger);">⚠️ Pelanggaran: '+violations+' kali</p>':''}
+<div style="margin-top:20px; text-align:left; background:#f8f9fa; padding:15px; border-radius:8px; overflow-x:auto;">
+<h3 style="margin-bottom:10px;">📝 Detail Jawaban PG:</h3>
+<table style="width:100%; border-collapse:collapse; font-size:0.85em;">
+<tr style="background:var(--primary); color:white;"><th style="padding:8px; border:1px solid #ddd;">No</th><th style="padding:8px; border:1px solid #ddd;">Topik</th><th style="padding:8px; border:1px solid #ddd;">Tingkat</th><th style="padding:8px; border:1px solid #ddd;">Benar</th><th style="padding:8px; border:1px solid #ddd;">Siswa</th><th style="padding:8px; border:1px solid #ddd;">Status</th></tr>
+${tableRows}
+</table>
+</div>`;
+}
+function formatTime(s) {
+const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+function activateSecurity() {
+document.addEventListener('visibilitychange', () => { if (document.hidden && examStarted && !examFinished) triggerViolation(); });
+window.addEventListener('blur', () => { if (examStarted && !examFinished && !blockActive) triggerViolation(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+if (examStarted && !examFinished) {
+if (e.key==='F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase()==='U') || (e.ctrlKey && e.key.toUpperCase()==='W')) e.preventDefault();
+}
+});
+window.addEventListener('beforeunload', e => { if (examStarted && !examFinished) { e.preventDefault(); e.returnValue = '⚠️ Keluar akan mengirim jawaban otomatis!'; } });
+window.addEventListener('hashchange', () => { if (examStarted && !examFinished && !blockActive) triggerViolation(); });
+setInterval(() => { if (examStarted && !examFinished && !document.hasFocus() && !blockActive) triggerViolation(); }, 1000);
+history.pushState(null, null, location.href);
+window.addEventListener('popstate', () => { if (examStarted && !examFinished) history.pushState(null, null, location.href); });
+}
+function triggerViolation() {
+if (examFinished || blockActive) return;
+blockActive = true;
+violations++;
+document.getElementById('violationCount').textContent = violations;
+if (violations >= 2) {
+document.getElementById('blockMessage').textContent = 'Anda telah melanggar aturan 2 kali!';
+document.getElementById('blockWarning').textContent = 'Jawaban akan otomatis dikirim dan akun Anda dikunci.';
+document.getElementById('verifyBtn').textContent = '📤 Kirim Jawaban';
+document.getElementById('verifyBtn').onclick = () => submitExam(true);
+} else {
+document.getElementById('blockMessage').textContent = 'Anda terdeteksi membuka halaman/tab lain, aplikasi lain, atau perangkat sleep. Ini pelanggaran PERTAMA.';
+document.getElementById('blockWarning').textContent = '⚠️ Pelanggaran ke-2 akan menyebabkan jawaban otomatis terkirim dan akun terkunci!';
+document.getElementById('verifyBtn').textContent = '✅ Verifikasi & Lanjutkan';
+document.getElementById('verifyBtn').onclick = verifyBlock;
+}
+document.getElementById('blockOverlay').classList.remove('hidden');
+}
+function verifyBlock() {
+blockActive = false;
+document.getElementById('blockOverlay').classList.add('hidden');
+window.focus();
+}
+</script>
+</body>
+</html>
